@@ -1,0 +1,148 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import HeroVitrine from '../components/HeroVitrine.astro';
+import ProductShelf from '../components/ProductShelf.astro';
+import HoursTable from '../components/HoursTable.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import Icon from '../components/Icon.astro';
+import { business, order, MAPS_URL } from '../config';
+import { byCategory, products } from '../lib/products';
+
+const [google, wolt] = business.ratings;
+const eventImage = products.at(-1);
+const features = [
+  { icon: 'cookie', title: 'עוגיות חמות', text: 'בדיוק מה שמתחשק בערב, ואנחנו פתוחים עד חצות.' },
+  { icon: 'leaf', title: 'אפשרויות טבעוניות', text: 'יש אצלנו גם מתוקים טבעוניים. שאלו מה יש היום.' },
+  { icon: 'sprout', title: 'מנות צמחוניות', text: 'לא רק מתוקים: יש גם מנות צמחוניות.' },
+  { icon: 'truck', title: 'משלוחים והזמנה אונליין', text: 'אפשר להזמין הביתה או לאסוף מהחנות.' },
+] as const;
+---
+<Base
+  title="מאנצ׳יט | קונדיטוריה באבן גבירול, פתוחה עד חצות"
+  description="מאנצ׳יט, הקונדיטוריה של יואב רמות באבן גבירול 113 בתל אביב. עוגיות חמות, מתוקים לאירועים ומגשי אירוח. פתוח א׳–ה׳ עד חצות. כשרות צהר."
+>
+  <HeroVitrine />
+
+  <!-- מה יש אצלנו -->
+  <section class="wrap py-20 md:py-28" aria-labelledby="menu-title">
+    <div class="max-w-2xl">
+      <h2 id="menu-title" class="text-step-3">מה יש אצלנו</h2>
+      <p class="mt-4 text-lg text-milk">
+        מתוקים להמתיק כל אירוע, או פשוט מפגש עם חברים. ככה זה נראה אצלנו על המדף:
+      </p>
+    </div>
+
+    {byCategory.map((cat) => (
+      <div class="mt-12">
+        {byCategory.length > 1 && <h3 class="mb-6 text-step-2">{cat.name}</h3>}
+        <ProductShelf items={cat.items.slice(0, 4)} />
+      </div>
+    ))}
+
+    <ul class="mt-16 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" role="list">
+      {features.map((f) => (
+        <li class="flex gap-4">
+          <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-crumb text-raspberry-dark">
+            <Icon name={f.icon} size={24} />
+          </span>
+          <div>
+            <h3 class="font-display text-xl font-semibold">{f.title}</h3>
+            <p class="mt-1 text-milk">{f.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <p class="mt-12">
+      <a href="/products" class="btn btn-outline">לכל המוצרים</a>
+    </p>
+  </section>
+
+  <!-- ביקורות -->
+  <section class="bg-crumb py-16 md:py-20" aria-labelledby="reviews-title">
+    <div class="wrap grid items-center gap-10 lg:grid-cols-[1fr_1.4fr]">
+      <div>
+        <h2 id="reviews-title" class="text-step-3">מי שטעם, חוזר</h2>
+        <p class="mt-4 max-w-md text-lg text-milk">
+          הציונים שלקוחות נותנים לנו בגוגל מפות ובוולט. תודה לכל מי שעצר לכתוב.
+        </p>
+      </div>
+      <ul class="grid gap-6 sm:grid-cols-2" role="list">
+        <li class="rounded-[1.75rem] bg-cream p-7">
+          <p class="font-display text-[3.5rem] font-bold leading-none text-raspberry-dark">{google.score}</p>
+          <p class="mt-3 text-lg font-semibold">בגוגל מפות, מתוך {google.count} ביקורות</p>
+          <a href={MAPS_URL} target="_blank" rel="noopener" class="link mt-4 inline-block">
+            לביקורות בגוגל מפות<span class="sr-only"> (בחלון חדש)</span>
+          </a>
+        </li>
+        <li class="rounded-[1.75rem] bg-cream p-7">
+          <p class="font-display text-[3.5rem] font-bold leading-none text-raspberry-dark">{wolt.score}</p>
+          <p class="mt-3 text-lg font-semibold">בוולט, מתוך {wolt.count} ביקורות</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- מגשי אירוח -->
+  <section class="wrap py-20 md:py-28" aria-labelledby="events-title">
+    <div class:list={['grid items-center gap-10', eventImage && 'lg:grid-cols-2 lg:gap-16']}>
+      {eventImage && (
+        <Image
+          src={eventImage.image}
+          alt={eventImage.alt}
+          widths={[400, 640, 900, 1200]}
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          class="aspect-[4/3] w-full rounded-[2rem] object-cover"
+          loading="lazy"
+        />
+      )}
+      <div class="max-w-xl">
+        <h2 id="events-title" class="text-step-3">מגשי אירוח לאירועים</h2>
+        <p class="mt-4 text-lg">
+          יום הולדת, ישיבת צוות, ערב חג או סתם מפגש עם חברים. אנחנו מכינים מגשי אירוח מתוקים שמגיעים מוכנים לשולחן.
+        </p>
+        <p class="mt-3 text-lg text-milk">
+          ספרו לנו מתי, לכמה אורחים ואיזה אירוע, ונחזור אליכם עם הצעה.
+        </p>
+        <a href="/events" class="btn btn-primary mt-8">לבקשת הצעה למגש</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- שעות ומפה -->
+  <section class="border-t border-line py-20 md:py-24" aria-labelledby="visit-title">
+    <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+      <div>
+        <h2 id="visit-title" class="text-step-3">בואו לוויטרינה</h2>
+        <p class="mt-4 flex items-start gap-2 text-lg">
+          <Icon name="pin" class="mt-1 shrink-0 text-raspberry-dark" />
+          <span>{business.address.street}, {business.address.city}. {business.parking}.</span>
+        </p>
+        <div class="mt-8 max-w-md"><HoursTable /></div>
+        <p class="mt-6 flex items-center gap-2 font-semibold">
+          <Icon name="badge" class="text-raspberry-dark" /> {business.kosher}
+        </p>
+      </div>
+      <MapEmbed class="h-80 lg:h-[26rem]" />
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="on-dark bg-cocoa text-cream" aria-labelledby="cta-title">
+    <div class="wrap flex flex-col gap-8 py-16 md:flex-row md:items-center md:justify-between md:py-20">
+      <div>
+        <h2 id="cta-title" class="text-step-3">מתחשק משהו מתוק?</h2>
+        <p class="mt-3 text-lg text-cream/80">מזמינים עכשיו, או מתקשרים ושואלים מה יצא מהתנור.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href={order.href} target="_blank" rel="noopener" class="btn btn-primary">
+          {order.label}<span class="sr-only">(נפתח בחלון חדש)</span>
+        </a>
+        <a href={`tel:${business.phones[0].tel}`} class="btn btn-light">
+          <Icon name="phone" size={20} /> <span dir="ltr">{business.phones[0].display}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

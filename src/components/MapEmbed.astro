@@ -1,0 +1,20 @@
+---
+import { business, MAPS_EMBED_URL, MAPS_URL } from '../config';
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+<div class={`overflow-hidden rounded-3xl border border-line bg-crumb ${className}`}>
+  <iframe
+    src={MAPS_EMBED_URL}
+    title={`מפה: ${business.name}, ${business.address.street}, ${business.address.city}`}
+    class="block h-full min-h-72 w-full"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen
+  ></iframe>
+</div>
+<p class="mt-3 text-sm">
+  <a href={MAPS_URL} target="_blank" rel="noopener" class="link">פתיחה בגוגל מפות<span class="sr-only"> (בחלון חדש)</span></a>
+</p>

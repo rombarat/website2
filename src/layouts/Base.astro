@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { business, hours, INSTAGRAM_URL, MAPS_URL } from '../config';
+import { heroProducts } from '../lib/products';
+
+interface Props {
+  title: string;
+  description: string;
+  /** נתיב קנוני, למשל '/events' */
+  path?: string;
+}
+const { title, description } = Astro.props;
+const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ${business.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// תמונת שיתוף: תמונת מוצר אמיתית אם קיימת, אחרת תמונת המותג הסטטית
+let ogImage = new URL('/og.png', Astro.site).href;
+const ogSource = heroProducts[0]?.image;
+if (ogSource) {
+  const og = await getImage({ src: ogSource, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 82 });
+  ogImage = new URL(og.src, Astro.site).href;
+}
+
+const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const google = business.ratings[0];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Bakery',
+  name: `${business.name} (${business.nameEn})`,
+  alternateName: business.nameEn,
+  description: business.description,
+  url: Astro.site?.href,
+  image: ogImage,
+  telephone: business.phones.map((p) => p.tel),
+  email: business.email,
+  servesCuisine: 'קונדיטוריה',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: business.address.street,
+    addressLocality: business.address.city,
+    addressCountry: business.address.country,
+  },
+  hasMap: MAPS_URL,
+  openingHoursSpecification: hours
+    .filter((h) => h.open)
+    .map((h) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: `https://schema.org/${dayNames[h.day]}`,
+      opens: h.open,
+      closes: h.close === '24:00' ? '23:59' : h.close,
+    })),
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: google.score,
+    bestRating: 10,
+    worstRating: 1,
+    reviewCount: google.count,
+  },
+  ...(INSTAGRAM_URL ? { sameAs: [INSTAGRAM_URL] } : {}),
+};
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <meta name="theme-color" content="#3b2219" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="he_IL" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class="min-h-dvh flex flex-col">
+    <a href="#main" class="sr-only-focusable fixed top-3 start-3 z-[60] rounded-full bg-cocoa px-5 py-3 font-bold text-cream">
+      דילוג לתוכן
+    </a>
+    <Header />
+    <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFloat />
+  </body>
+</html>

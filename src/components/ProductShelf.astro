@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import type { Product } from '../lib/products';
+import TagList from './TagList.astro';
+
+interface Props {
+  items: Product[];
+  /** כמה פריטים בשורה בדסקטופ */
+  cols?: 3 | 4;
+  showTags?: boolean;
+}
+const { items, cols = 4, showTags = true } = Astro.props;
+const grid = cols === 4 ? 'sm:grid-cols-3 lg:grid-cols-4' : 'sm:grid-cols-3';
+---
+<div>
+  <ul class={`shelf-grid grid grid-cols-2 items-end gap-y-10 ${grid}`} role="list">
+    {items.map((p, i) => (
+      <li class="flex h-full flex-col justify-end">
+        <figure class="relative flex flex-1 flex-col justify-end">
+          <Image
+            src={p.image}
+            alt={p.alt}
+            widths={[280, 420, 560, 760]}
+            sizes={cols === 4 ? '(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 46vw' : '(min-width: 640px) 30vw, 46vw'}
+            class:list={['w-full rounded-2xl object-cover shadow-[0_16px_26px_-16px_rgb(59_34_25/0.55)]', i % 3 === 1 ? 'aspect-[4/5]' : 'aspect-square']}
+            loading="lazy"
+          />
+          {showTags && p.tags.length > 0 && (
+            <figcaption class="absolute top-2 start-2 end-2"><TagList tags={p.tags} /></figcaption>
+          )}
+        </figure>
+        <div class="shelf shelf-light shelf-seg" aria-hidden="true"></div>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .shelf-grid {
+    --gx: 1rem;
+    column-gap: var(--gx);
+  }
+  @media (min-width: 640px) {
+    .shelf-grid {
+      --gx: 1.5rem;
+    }
+  }
+  /* כל פריט מקבל קטע מדף שמתחבר לשכנים שלו, כך שכל שורה יושבת על מדף רציף */
+  .shelf-seg {
+    margin-inline: calc(var(--gx) / -2);
+    border-radius: 0;
+  }
+</style>

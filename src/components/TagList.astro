@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import type { Tag } from '../lib/products';
+interface Props {
+  tags: Tag[];
+}
+const { tags } = Astro.props;
+const icon = { 'טבעוני': 'leaf', 'צמחוני': 'sprout', 'עוגיות חמות': 'cookie' } as const;
+---
+<ul class="flex flex-wrap gap-2" aria-label="תגיות">
+  {tags.map((t) => (
+    <li class="tag"><Icon name={icon[t]} size={16} />{t}</li>
+  ))}
+</ul>

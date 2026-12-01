@@ -1,0 +1,89 @@
+---
+import Icon from './Icon.astro';
+import { business, order } from '../config';
+
+const nav = [
+  { href: '/products', label: 'המוצרים שלנו' },
+  { href: '/events', label: 'אירועים ומגשי אירוח' },
+  { href: '/chef', label: 'הקונדיטור' },
+  { href: '/contact', label: 'צור קשר והגעה' },
+];
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+// TODO: אם התמונה הראשונה מ-easy.co.il היא אכן הלוגו, להחליף את שם העסק כאן בלוגו (לפי products.ts → logo).
+---
+<header class="on-dark sticky top-0 z-50 bg-cocoa text-cream">
+  <div class="wrap flex h-16 items-center gap-4 md:h-[4.5rem]">
+    <a href="/" class="flex items-baseline gap-2 no-underline" aria-label={`${business.name}, לעמוד הבית`}>
+      <span class="font-display text-[1.75rem] font-bold leading-none tracking-tight">{business.name}</span>
+      <span class="hidden text-sm text-biscuit sm:inline">קונדיטוריה</span>
+    </a>
+
+    <nav aria-label="ניווט ראשי" class="ms-auto hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={current === item.href ? 'page' : undefined}
+              class="rounded-full px-4 py-2 font-semibold text-cream/90 transition-colors duration-150 hover:bg-cream/10 hover:text-cream aria-[current=page]:text-biscuit aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+            >{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href={order.href} target="_blank" rel="noopener" class="btn btn-primary ms-auto hidden min-h-11 px-5 sm:inline-flex lg:ms-2">
+      {order.label}
+      <span class="sr-only">(נפתח בחלון חדש)</span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle ms-auto inline-flex size-12 items-center justify-center rounded-full transition-colors hover:bg-cream/10 sm:ms-0 lg:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label="פתיחת תפריט"
+    >
+      <Icon name="menu" class="icon-open" size={26} />
+      <Icon name="close" class="icon-close hidden" size={26} />
+    </button>
+  </div>
+
+  <nav id="mobile-nav" aria-label="ניווט ראשי" class="hidden border-t border-cream/15 lg:hidden">
+    <ul class="wrap flex flex-col py-3">
+      {nav.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={current === item.href ? 'page' : undefined}
+            class="block rounded-xl px-3 py-3 font-display text-xl font-semibold hover:bg-cream/10 aria-[current=page]:text-biscuit"
+          >{item.label}</a>
+        </li>
+      ))}
+      <li class="pt-3 pb-2 sm:hidden">
+        <a href={order.href} target="_blank" rel="noopener" class="btn btn-primary w-full">{order.label}</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const panel = document.getElementById('mobile-nav');
+  if (btn && panel) {
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'סגירת תפריט' : 'פתיחת תפריט');
+      panel.classList.toggle('hidden', !open);
+      btn.querySelector('.icon-open')?.classList.toggle('hidden', open);
+      btn.querySelector('.icon-close')?.classList.toggle('hidden', !open);
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        set(false);
+        btn.focus();
+      }
+    });
+  }
+</script>

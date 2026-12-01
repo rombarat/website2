@@ -1,0 +1,165 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { business, order, waLink, MAPS_URL } from '../config';
+import { heroProducts } from '../lib/products';
+
+const shelves = [heroProducts.slice(0, 3), heroProducts.slice(3, 6)].filter((s) => s.length);
+// צורות שונות למוצרים על המדף, כדי שזה ירגיש כמו ויטרינה ולא כמו רשת
+const shapes = [
+  ['aspect-[4/5]', 'aspect-square', 'aspect-[3/4]'],
+  ['aspect-square', 'aspect-[3/4]', 'aspect-[4/5]'],
+];
+const [google, wolt] = business.ratings;
+const fallbackTags = ['עוגיות חמות', 'אפשרויות טבעוניות', 'מנות צמחוניות', business.kosher];
+---
+<section class="on-dark hero relative isolate overflow-hidden bg-cocoa text-cream" data-status="unknown" aria-labelledby="hero-title">
+  <div class="lamp pointer-events-none absolute inset-x-0 top-0 -z-10 h-[38rem]" aria-hidden="true"></div>
+
+  <div class="wrap grid items-center gap-12 pt-10 pb-16 md:pt-14 lg:grid-cols-[5fr_7fr] lg:gap-14 lg:pt-16 lg:pb-24">
+    <div class="max-w-xl">
+      <p class="flex items-center gap-2.5 font-semibold text-biscuit">
+        <span class="status-dot inline-block size-3 rounded-full" aria-hidden="true"></span>
+        <span>{business.address.street}, תל אביב</span>
+      </p>
+      <h1 id="hero-title" class="mt-4 text-step-4 font-bold">
+        <span data-status-title>פתוח עד חצות</span>
+      </h1>
+      <p class="mt-3 font-display text-step-2 font-medium text-cream/90" data-status-detail>
+        ראשון עד חמישי, 10:00–24:00
+      </p>
+      <p class="mt-6 max-w-md text-lg text-cream/80">
+        הקונדיטוריה של {business.chef}. עוגיות חמות, מתוקים לכל אירוע, ומקום לעצור בו בערב עם חברים.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={order.href} target="_blank" rel="noopener" class="btn btn-primary">
+          {order.label}<span class="sr-only">(נפתח בחלון חדש)</span>
+        </a>
+        <a href={waLink('היי מאנצ׳יט, יש לי שאלה')} target="_blank" rel="noopener" class="btn btn-light">
+          <Icon name="whatsapp" size={20} /> וואטסאפ<span class="sr-only">(נפתח בחלון חדש)</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="vitrine relative">
+      <div class="glass relative rounded-t-[2.25rem] border border-b-0 border-cream/15 px-4 pt-8 pb-0 sm:px-7 sm:pt-10">
+        {shelves.length ? (
+          shelves.map((shelf, s) => (
+            <div class={s > 0 ? 'mt-8 sm:mt-10' : ''}>
+              <ul class="grid grid-cols-[1fr_1.25fr_1fr] items-end gap-3 px-1 sm:gap-5 sm:px-3" role="list">
+                {shelf.map((p, i) => (
+                  <li class="item" style={`--d:${(s * 3 + i) * 90}ms`}>
+                    <Image
+                      src={p.image}
+                      alt={p.alt}
+                      widths={[220, 320, 440, 640]}
+                      sizes="(min-width: 1024px) 17vw, (min-width: 640px) 28vw, 30vw"
+                      class={`${shapes[s][i]} w-full rounded-2xl object-cover shadow-[0_18px_30px_-14px_rgb(0_0_0/0.7)]`}
+                      loading={s === 0 ? 'eager' : 'lazy'}
+                      fetchpriority={s === 0 && i === 1 ? 'high' : 'auto'}
+                    />
+                  </li>
+                ))}
+              </ul>
+              <div class="shelf -mx-4 mt-0 sm:-mx-7" aria-hidden="true"></div>
+            </div>
+          ))
+        ) : (
+          [fallbackTags.slice(0, 2), fallbackTags.slice(2)].map((row, s) => (
+            <div class={s > 0 ? 'mt-10' : ''}>
+              <ul class="flex flex-wrap items-end gap-3 px-2 pb-1" role="list">
+                {row.map((t, i) => (
+                  <li class="item rounded-2xl bg-cream px-5 py-4 font-display text-xl font-semibold text-cocoa" style={`--d:${(s * 2 + i) * 90}ms`}>{t}</li>
+                ))}
+              </ul>
+              <div class="shelf -mx-4 sm:-mx-7" aria-hidden="true"></div>
+            </div>
+          ))
+        )}
+        <div class="h-8 sm:h-10" aria-hidden="true"></div>
+      </div>
+
+      <a href={MAPS_URL} target="_blank" rel="noopener" class="sticker absolute -top-6 end-2 rotate-[-8deg] sm:-top-8 sm:end-6">
+        <span class="font-display text-[1.9rem] font-bold leading-none">{google.score}</span>
+        <span class="text-[0.8rem] font-bold leading-tight">בגוגל מפות</span>
+        <span class="sr-only">מתוך 10, {google.count} ביקורות. פתיחה בגוגל מפות בחלון חדש</span>
+      </a>
+      <p class="sticker sticker-alt absolute -bottom-7 start-3 rotate-[6deg] sm:start-10">
+        <span class="font-display text-[1.9rem] font-bold leading-none">{wolt.score}</span>
+        <span class="text-[0.8rem] font-bold leading-tight">בוולט</span>
+        <span class="sr-only">מתוך 10, {wolt.count} ביקורות</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lamp {
+    background: radial-gradient(60% 55% at 65% 0%, rgb(232 180 106 / 0.32), transparent 70%);
+    animation: lamp-on 1100ms ease-out both;
+  }
+  .glass {
+    background: linear-gradient(170deg, rgb(255 251 247 / 0.09), rgb(255 251 247 / 0.02) 45%, rgb(255 251 247 / 0.05));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  }
+  .item {
+    animation: shelf-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(250ms + var(--d, 0ms));
+  }
+  .sticker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    width: 6.25rem;
+    height: 6.25rem;
+    border-radius: 999px;
+    background: var(--color-biscuit);
+    color: var(--color-cocoa);
+    text-align: center;
+    box-shadow: 0 10px 22px -10px rgb(0 0 0 / 0.6);
+    text-decoration: none;
+    transition: transform 160ms ease;
+  }
+  a.sticker:hover {
+    transform: rotate(-3deg) scale(1.04);
+  }
+  .sticker-alt {
+    background: var(--color-cream);
+  }
+  .status-dot {
+    background: var(--color-milk);
+  }
+  .hero[data-status='open'] .status-dot {
+    background: #7fdc9b;
+    box-shadow: 0 0 0 4px rgb(127 220 155 / 0.22);
+  }
+  .hero[data-status='unknown'] .status-dot {
+    background: var(--color-biscuit);
+  }
+  @keyframes lamp-on {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes shelf-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+</style>
+
+<script>
+  import { getStatus } from '../lib/openStatus';
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const title = hero?.querySelector('[data-status-title]');
+  const detail = hero?.querySelector('[data-status-detail]');
+  const render = () => {
+    if (!hero || !title || !detail) return;
+    const s = getStatus();
+    hero.dataset.status = s.state;
+    if (title.textContent !== s.title) title.textContent = s.title;
+    detail.textContent = s.detail;
+  };
+  render();
+  setInterval(render, 60_000);
+</script>

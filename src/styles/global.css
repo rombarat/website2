@@ -1,0 +1,202 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fredoka/wght.css';
+@import '@fontsource-variable/assistant/wght.css';
+
+@theme {
+  --color-cocoa: #3b2219;
+  --color-cocoa-deep: #24140e;
+  --color-raspberry: #d6264f;
+  --color-raspberry-dark: #b01e40;
+  --color-cream: #fffbf7;
+  --color-biscuit: #e8b46a;
+  --color-milk: #7a5244;
+  --color-crumb: #f3e8df;
+  --color-line: #e7d9cd;
+
+  --font-display: 'Fredoka Variable', 'Assistant Variable', system-ui, sans-serif;
+  --font-body: 'Assistant Variable', system-ui, sans-serif;
+
+  --text-step-0: 1.0625rem;
+  --text-step-1: 1.25rem;
+  --text-step-2: 1.75rem;
+  --text-step-3: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+  --text-step-4: clamp(2.75rem, 1.6rem + 5vw, 4.75rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-cocoa);
+    font-family: var(--font-body);
+    font-size: var(--text-step-0);
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.12;
+    font-weight: 650;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a,
+  button,
+  select,
+  summary,
+  [role='button'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-raspberry);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-biscuit);
+  }
+  ::selection {
+    background: var(--color-biscuit);
+    color: var(--color-cocoa);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding-inline: 1.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease,
+      transform 120ms ease;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    background: var(--color-raspberry);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-raspberry-dark);
+  }
+  .btn-light {
+    border: 2px solid color-mix(in srgb, var(--color-cream) 70%, transparent);
+    color: var(--color-cream);
+  }
+  .btn-light:hover {
+    background: var(--color-cream);
+    color: var(--color-cocoa);
+    border-color: var(--color-cream);
+  }
+  .btn-outline {
+    border: 2px solid var(--color-cocoa);
+    color: var(--color-cocoa);
+  }
+  .btn-outline:hover {
+    background: var(--color-cocoa);
+    color: var(--color-cream);
+  }
+
+  .link {
+    color: var(--color-raspberry-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    transition: color 160ms ease;
+  }
+  .link:hover {
+    color: var(--color-cocoa);
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    background: var(--color-crumb);
+    color: var(--color-cocoa);
+  }
+
+  .prose-he p + p {
+    margin-top: 1rem;
+  }
+
+  /* מדף זכוכית: קו בהיר עם השתקפות וצל רך מתחת */
+  .shelf {
+    position: relative;
+    height: 10px;
+    border-radius: 2px;
+    background: linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.55),
+      rgb(255 255 255 / 0.12) 40%,
+      rgb(255 255 255 / 0.05)
+    );
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.35) inset,
+      0 14px 24px -10px rgb(0 0 0 / 0.55);
+  }
+  .shelf-light {
+    background: linear-gradient(to bottom, #fff, var(--color-crumb));
+    box-shadow:
+      0 1px 0 #fff inset,
+      0 12px 20px -12px rgb(59 34 25 / 0.45);
+    border-block-end: 1px solid var(--color-line);
+  }
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
