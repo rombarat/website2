@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { business, order, waLink } from '../config';
+import { products } from '../lib/products';
+
+/*
+ * TODO: לקבל מיואב רמות ולהשלים כאן:
+ *   - הסיפור שלו: איך הגיע לקונדיטוריה, איפה למד או עבד, מתי נפתחה מאנצ׳יט
+ *   - מה מיוחד אצלו (מוצר דגל, סגנון, חומרי גלם)
+ *   - צילום פורטרט שלו (במקום תמונת המוצר שמוצגת כרגע)
+ * לא להמציא פרטים ביוגרפיים עד שהם מתקבלים.
+ */
+const photo = products[0];
+---
+<Base
+  title="הקונדיטור יואב רמות"
+  description="מאנצ׳יט היא הקונדיטוריה של הקונדיטור יואב רמות, באבן גבירול 113 בתל אביב. מתוקים לכל אירוע, ולכל מפגש עם חברים."
+>
+  <PageIntro title="יואב רמות, הקונדיטור" lead={`מאחורי הוויטרינה של ${business.name} עומד הקונדיטור יואב רמות.`} />
+
+  <div class:list={['wrap grid gap-12 pb-20 md:pb-28', photo && 'lg:grid-cols-[1.1fr_1fr] lg:gap-20']}>
+    <div class="prose-he max-w-[38rem] text-lg leading-[1.8]">
+      <p>
+        מאנצ׳יט היא חנות הקונדיטוריה של יואב רמות, באבן גבירול 113 בתל אביב. הרעיון פשוט: שיהיה לכם מקום אחד
+        שנותן פתרון להמתיק כל אירוע, או סתם מפגש עם חברים.
+      </p>
+      <p>
+        אפשר לעצור לעוגייה חמה בדרך הביתה, להזמין משלוח, או לבקש מגש אירוח למסיבה. בימים ראשון עד חמישי הדלת פתוחה עד חצות,
+        כי לפעמים החשק למתוק מגיע מאוחר.
+      </p>
+      <p>
+        יש לכם אירוע מיוחד או בקשה שלא מופיעה בוויטרינה? הכי פשוט לדבר ישירות.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={waLink('היי יואב, יש לי בקשה מיוחדת')} target="_blank" rel="noopener" class="btn btn-primary">
+          כתבו ליואב בוואטסאפ<span class="sr-only">(נפתח בחלון חדש)</span>
+        </a>
+        <a href={order.href} target="_blank" rel="noopener" class="btn btn-outline">
+          {order.label}<span class="sr-only">(נפתח בחלון חדש)</span>
+        </a>
+      </div>
+    </div>
+
+    {photo && (
+      <Image
+        src={photo.image}
+        alt={photo.alt}
+        widths={[400, 640, 900, 1100]}
+        sizes="(min-width: 1024px) 42vw, 100vw"
+        class="aspect-[4/5] w-full rounded-[2rem] object-cover lg:-mt-24"
+        loading="eager"
+      />
+    )}
+  </div>
+</Base>

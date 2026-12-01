@@ -9,7 +9,7 @@ const site = process.env.SITE_URL || 'https://munchit.vercel.app';
 export default defineConfig({
   site,
   trailingSlash: 'ignore',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
   vite: { plugins: [tailwindcss()] },
   image: { layout: 'constrained', responsiveStyles: true },
 });

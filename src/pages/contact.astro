@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import HoursTable from '../components/HoursTable.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import Icon from '../components/Icon.astro';
+import { business, INSTAGRAM_URL, MAPS_URL, waLink } from '../config';
+---
+<Base
+  title="צור קשר והגעה"
+  description="מאנצ׳יט, אבן גבירול 113 תל אביב. טלפון 050-9534324. פתוח א׳–ה׳ 10:00–24:00, ו׳ 10:00–15:30. חניון בקרבת מקום, כשרות צהר."
+>
+  <PageIntro title="צור קשר והגעה" lead="מחכים לכם באבן גבירול. אפשר גם להתקשר, לכתוב בוואטסאפ או לשלוח מייל." />
+
+  <div class="wrap grid gap-14 pb-20 md:pb-28 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+    <div>
+      <ul class="space-y-6 text-lg" role="list">
+        <li class="flex gap-4">
+          <Icon name="pin" class="mt-1 shrink-0 text-raspberry-dark" />
+          <div>
+            <h2 class="font-display text-xl font-semibold">כתובת</h2>
+            <a href={MAPS_URL} target="_blank" rel="noopener" class="link">
+              {business.address.street}, {business.address.city}<span class="sr-only"> (פתיחה בגוגל מפות, בחלון חדש)</span>
+            </a>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <Icon name="phone" class="mt-1 shrink-0 text-raspberry-dark" />
+          <div>
+            <h2 class="font-display text-xl font-semibold">טלפונים</h2>
+            <ul class="flex flex-wrap gap-x-6 gap-y-1">
+              {business.phones.map((p) => (
+                <li><a href={`tel:${p.tel}`} class="link" dir="ltr">{p.display}</a></li>
+              ))}
+            </ul>
+            <a href={waLink('היי מאנצ׳יט')} target="_blank" rel="noopener" class="mt-2 inline-flex items-center gap-2 font-semibold text-[#14663c] underline underline-offset-4 hover:text-cocoa">
+              <Icon name="whatsapp" size={18} /> וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span>
+            </a>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <Icon name="mail" class="mt-1 shrink-0 text-raspberry-dark" />
+          <div>
+            <h2 class="font-display text-xl font-semibold">מייל</h2>
+            <a href={`mailto:${business.email}`} class="link break-all">{business.email}</a>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <Icon name="car" class="mt-1 shrink-0 text-raspberry-dark" />
+          <div>
+            <h2 class="font-display text-xl font-semibold">חניה</h2>
+            <p>{business.parking}.</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <Icon name="badge" class="mt-1 shrink-0 text-raspberry-dark" />
+          <div>
+            <h2 class="font-display text-xl font-semibold">כשרות</h2>
+            <p>{business.kosher}.</p>
+          </div>
+        </li>
+        {INSTAGRAM_URL && (
+          <li class="flex gap-4">
+            <Icon name="instagram" class="mt-1 shrink-0 text-raspberry-dark" />
+            <div>
+              <h2 class="font-display text-xl font-semibold">אינסטגרם</h2>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="link">לעמוד שלנו<span class="sr-only"> (בחלון חדש)</span></a>
+            </div>
+          </li>
+        )}
+      </ul>
+
+      <h2 class="mt-12 flex items-center gap-3 text-step-2"><Icon name="clock" class="text-raspberry-dark" size={26} /> שעות פתיחה</h2>
+      <div class="mt-4 max-w-md"><HoursTable /></div>
+    </div>
+
+    <div>
+      <MapEmbed class="h-[22rem] lg:h-[34rem]" />
+    </div>
+  </div>
+</Base>

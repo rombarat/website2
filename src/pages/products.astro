@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ProductShelf from '../components/ProductShelf.astro';
+import Icon from '../components/Icon.astro';
+import { business, order, MENU_URL } from '../config';
+import { byCategory } from '../lib/products';
+
+// TODO: שמות מוצרים ומחירים יתווספו רק אחרי שיואב ישלח אותם (או דרך MENU_URL).
+const slug = (s: string) => 'cat-' + encodeURIComponent(s).replace(/%/g, '').toLowerCase();
+const legend = [
+  { icon: 'leaf', label: 'טבעוני' },
+  { icon: 'sprout', label: 'צמחוני' },
+  { icon: 'cookie', label: 'עוגיות חמות' },
+] as const;
+---
+<Base
+  title="המוצרים שלנו"
+  description="עוגיות חמות, עוגות ומתוקים מהוויטרינה של מאנצ׳יט באבן גבירול 113, תל אביב. יש אפשרויות טבעוניות ומנות צמחוניות, בכשרות צהר."
+>
+  <PageIntro
+    title="המוצרים שלנו"
+    lead="מה שתמצאו בוויטרינה של מאנצ׳יט. יש אצלנו אפשרויות טבעוניות ומנות צמחוניות, והכול בכשרות צהר."
+  >
+    <ul class="mt-8 flex flex-wrap gap-2" aria-label="מקרא תגיות">
+      {legend.map((l) => <li class="tag"><Icon name={l.icon} size={16} />{l.label}</li>)}
+    </ul>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={order.href} target="_blank" rel="noopener" class="btn btn-primary">
+        {order.label}<span class="sr-only">(נפתח בחלון חדש)</span>
+      </a>
+      {MENU_URL && (
+        <a href={MENU_URL} target="_blank" rel="noopener" class="btn btn-outline">
+          <Icon name="list" size={20} /> למחירון<span class="sr-only">(נפתח בחלון חדש)</span>
+        </a>
+      )}
+    </div>
+  </PageIntro>
+
+  {byCategory.length > 1 && (
+    <div class="wrap">
+      <div class="flex flex-wrap gap-2 border-y border-line py-4" role="group" aria-label="סינון לפי קטגוריה">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">הכל</button>
+        {byCategory.map((c) => (
+          <button type="button" class="filter-btn" data-filter={slug(c.name)} aria-pressed="false">{c.name}</button>
+        ))}
+      </div>
+      <p class="sr-only" aria-live="polite" id="filter-status"></p>
+    </div>
+  )}
+
+  <div class="wrap pb-20 md:pb-28">
+    {byCategory.length ? (
+      byCategory.map((cat) => (
+        <section class="cat-section pt-12" data-cat={slug(cat.name)} aria-labelledby={`${slug(cat.name)}-title`}>
+          <h2 id={`${slug(cat.name)}-title`} class:list={['mb-8 text-step-3', byCategory.length === 1 && 'sr-only']}>{cat.name}</h2>
+          <ProductShelf items={cat.items} cols={3} />
+        </section>
+      ))
+    ) : (
+      <p class="max-w-xl rounded-3xl bg-crumb p-8 text-lg">
+        רוצים לדעת מה יש היום בוויטרינה? התקשרו ל-<a class="link" href={`tel:${business.phones[0].tel}`} dir="ltr">{business.phones[0].display}</a> או כתבו לנו בוואטסאפ.
+      </p>
+    )}
+  </div>
+</Base>
+
+<style>
+  .filter-btn {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    border-radius: 999px;
+    border: 2px solid var(--color-line);
+    font-weight: 700;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+  .filter-btn:hover {
+    border-color: var(--color-cocoa);
+  }
+  .filter-btn[aria-pressed='true'] {
+    background: var(--color-cocoa);
+    border-color: var(--color-cocoa);
+    color: var(--color-cream);
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const sections = document.querySelectorAll<HTMLElement>('.cat-section');
+  const status = document.getElementById('filter-status');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      sections.forEach((s) => (s.hidden = f !== 'all' && s.dataset.cat !== f));
+      if (status) status.textContent = f === 'all' ? 'מוצגות כל הקטגוריות' : `מוצגת הקטגוריה ${btn.textContent}`;
+    }),
+  );
+</script>
