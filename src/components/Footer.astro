@@ -1,12 +1,13 @@
 ---
 import Icon from './Icon.astro';
+import WhatsAppFloat from './WhatsAppFloat.astro';
 import { business, hours, INSTAGRAM_URL, MAPS_URL, CREDIT } from '../config';
 
 const weekday = hours[0];
 const friday = hours[5];
 ---
 <footer class="on-dark bg-cocoa-deep text-cream pb-24 md:pb-10">
-  <div class="wrap grid gap-10 pt-14 md:grid-cols-[1.4fr_1fr_1fr]">
+  <div class="wrap grid gap-10 pt-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
     <div>
       <p class="font-display text-3xl font-bold">{business.name}</p>
       <p class="mt-2 max-w-sm text-cream/80">קונדיטוריה של הקונדיטור {business.chef}, באבן גבירול. {business.kosher}.</p>
@@ -26,8 +27,8 @@ const friday = hours[5];
             <span class="sr-only">(פתיחה בגוגל מפות, בחלון חדש)</span>
           </a>
         </li>
-        <li>א׳–ה׳ {weekday.open}–{weekday.close}</li>
-        <li>ו׳ {friday.open}–{friday.close}</li>
+        <li>א׳–ה׳ <span dir="ltr">{weekday.open}–{weekday.close}</span></li>
+        <li>ו׳ <span dir="ltr">{friday.open}–{friday.close}</span></li>
         <li>שבת סגור</li>
       </ul>
     </div>
@@ -38,7 +39,7 @@ const friday = hours[5];
         {business.phones.map((p) => (
           <li><a href={`tel:${p.tel}`} class="hover:text-biscuit" dir="ltr">{p.display}</a></li>
         ))}
-        <li><a href={`mailto:${business.email}`} class="break-all hover:text-biscuit">{business.email}</a></li>
+        <li><a href={`mailto:${business.email}`} class="[overflow-wrap:anywhere] hover:text-biscuit">{business.email}</a></li>
       </ul>
     </div>
   </div>
@@ -49,8 +50,9 @@ const friday = hours[5];
       <li><a href="/contact" class="underline-offset-4 hover:text-cream hover:underline">צור קשר והגעה</a></li>
     </ul>
     <p class="text-xs">
-      עיצוב ופיתוח:
+      עיצוב ופיתוח:{' '}
       <a href={CREDIT.url} target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-cream">{CREDIT.name}</a>
     </p>
   </div>
+  <WhatsAppFloat />
 </footer>

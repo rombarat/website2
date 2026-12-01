@@ -3,7 +3,6 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import { business, hours, INSTAGRAM_URL, MAPS_URL } from '../config';
 import { heroProducts } from '../lib/products';
 
@@ -92,7 +91,7 @@ const schema = {
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body class="min-h-dvh flex flex-col">
-    <a href="#main" class="sr-only-focusable fixed top-3 start-3 z-[60] rounded-full bg-cocoa px-5 py-3 font-bold text-cream">
+    <a href="#main" class="sr-only-focusable fixed top-3 start-3 z-[60] rounded-full bg-cocoa px-5 py-3 font-bold text-cream focus-visible:outline-biscuit">
       דילוג לתוכן
     </a>
     <Header />
@@ -100,6 +99,5 @@ const schema = {
       <slot />
     </main>
     <Footer />
-    <WhatsAppFloat />
   </body>
 </html>

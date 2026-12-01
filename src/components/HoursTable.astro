@@ -14,8 +14,8 @@ const { dark = false } = Astro.props;
           {h.label}
           <span class="today-label ms-2 hidden rounded-full bg-raspberry px-2.5 py-0.5 text-sm font-bold text-white">היום</span>
         </th>
-        <td class="py-3 text-end tabular-nums" dir={h.open ? 'ltr' : undefined}>
-          {h.open ? `${h.open}–${h.close}` : 'סגור'}
+        <td class="py-3 text-end tabular-nums">
+          {h.open ? <span dir="ltr">{h.open}–{h.close}</span> : 'סגור'}
         </td>
       </tr>
     ))}

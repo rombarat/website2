@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
-import { business, order, waLink } from '../config';
+import { business, order, waLink, ORDER_URL } from '../config';
 import { products } from '../lib/products';
 
 /*
@@ -38,9 +38,13 @@ const photo = products[0];
         <a href={waLink('היי יואב, יש לי בקשה מיוחדת')} target="_blank" rel="noopener" class="btn btn-primary">
           כתבו ליואב בוואטסאפ<span class="sr-only">(נפתח בחלון חדש)</span>
         </a>
-        <a href={order.href} target="_blank" rel="noopener" class="btn btn-outline">
-          {order.label}<span class="sr-only">(נפתח בחלון חדש)</span>
-        </a>
+        {ORDER_URL ? (
+          <a href={order.href} target="_blank" rel="noopener" class="btn btn-outline">
+            {order.label}<span class="sr-only">(נפתח בחלון חדש)</span>
+          </a>
+        ) : (
+          <a href={`tel:${business.phones[0].tel}`} class="btn btn-outline">חייגו <span dir="ltr">{business.phones[0].display}</span></a>
+        )}
       </div>
     </div>
 

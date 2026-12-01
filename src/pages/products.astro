@@ -4,7 +4,7 @@ import PageIntro from '../components/PageIntro.astro';
 import ProductShelf from '../components/ProductShelf.astro';
 import Icon from '../components/Icon.astro';
 import { business, order, MENU_URL } from '../config';
-import { byCategory } from '../lib/products';
+import { byCategory, products } from '../lib/products';
 
 // TODO: שמות מוצרים ומחירים יתווספו רק אחרי שיואב ישלח אותם (או דרך MENU_URL).
 const slug = (s: string) => 'cat-' + encodeURIComponent(s).replace(/%/g, '').toLowerCase();
@@ -22,9 +22,11 @@ const legend = [
     title="המוצרים שלנו"
     lead="מה שתמצאו בוויטרינה של מאנצ׳יט. יש אצלנו אפשרויות טבעוניות ומנות צמחוניות, והכול בכשרות צהר."
   >
-    <ul class="mt-8 flex flex-wrap gap-2" aria-label="מקרא תגיות">
-      {legend.map((l) => <li class="tag"><Icon name={l.icon} size={16} />{l.label}</li>)}
-    </ul>
+    {products.some((p) => p.tags.length) && (
+      <ul class="mt-8 flex flex-wrap gap-2" aria-label="מקרא תגיות">
+        {legend.map((l) => <li class="tag"><Icon name={l.icon} size={16} />{l.label}</li>)}
+      </ul>
+    )}
     <div class="mt-8 flex flex-wrap gap-3">
       <a href={order.href} target="_blank" rel="noopener" class="btn btn-primary">
         {order.label}<span class="sr-only">(נפתח בחלון חדש)</span>

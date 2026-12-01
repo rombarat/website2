@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { business, order, waLink, MAPS_URL } from '../config';
+import { business, order, waLink, MAPS_URL, ORDER_URL } from '../config';
 import { heroProducts } from '../lib/products';
 
 const shelves = [heroProducts.slice(0, 3), heroProducts.slice(3, 6)].filter((s) => s.length);
@@ -35,9 +35,15 @@ const fallbackTags = ['עוגיות חמות', 'אפשרויות טבעוניו�
         <a href={order.href} target="_blank" rel="noopener" class="btn btn-primary">
           {order.label}<span class="sr-only">(נפתח בחלון חדש)</span>
         </a>
-        <a href={waLink('היי מאנצ׳יט, יש לי שאלה')} target="_blank" rel="noopener" class="btn btn-light">
-          <Icon name="whatsapp" size={20} /> וואטסאפ<span class="sr-only">(נפתח בחלון חדש)</span>
-        </a>
+        {ORDER_URL ? (
+          <a href={waLink('היי מאנצ׳יט, יש לי שאלה')} target="_blank" rel="noopener" class="btn btn-light">
+            <Icon name="whatsapp" size={20} /> וואטסאפ<span class="sr-only">(נפתח בחלון חדש)</span>
+          </a>
+        ) : (
+          <a href={`tel:${business.phones[0].tel}`} class="btn btn-light">
+            <Icon name="phone" size={20} /> חייגו אלינו
+          </a>
+        )}
       </div>
     </div>
 
@@ -55,7 +61,7 @@ const fallbackTags = ['עוגיות חמות', 'אפשרויות טבעוניו�
                       widths={[220, 320, 440, 640]}
                       sizes="(min-width: 1024px) 17vw, (min-width: 640px) 28vw, 30vw"
                       class={`${shapes[s][i]} w-full rounded-2xl object-cover shadow-[0_18px_30px_-14px_rgb(0_0_0/0.7)]`}
-                      loading={s === 0 ? 'eager' : 'lazy'}
+                      loading="eager"
                       fetchpriority={s === 0 && i === 1 ? 'high' : 'auto'}
                     />
                   </li>
@@ -79,7 +85,7 @@ const fallbackTags = ['עוגיות חמות', 'אפשרויות טבעוניו�
         <div class="h-8 sm:h-10" aria-hidden="true"></div>
       </div>
 
-      <a href={MAPS_URL} target="_blank" rel="noopener" class="sticker absolute -top-6 end-2 rotate-[-8deg] sm:-top-8 sm:end-6">
+      <a href={MAPS_URL} target="_blank" rel="noopener" class="sticker absolute -top-9 -end-1 rotate-[-8deg] sm:-top-11 sm:-end-4">
         <span class="font-display text-[1.9rem] font-bold leading-none">{google.score}</span>
         <span class="text-[0.8rem] font-bold leading-tight">בגוגל מפות</span>
         <span class="sr-only">מתוך 10, {google.count} ביקורות. פתיחה בגוגל מפות בחלון חדש</span>
