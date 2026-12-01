@@ -1,0 +1,21 @@
+{
+  "name": "munchit-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "fetch-images": "node scripts/fetch-images.mjs",
+    "prebuild": "node scripts/fetch-images.mjs",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource-variable/assistant": "^5.3.0",
+    "@fontsource-variable/fredoka": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "tailwindcss": "^4.3.5"
+  }
+}
