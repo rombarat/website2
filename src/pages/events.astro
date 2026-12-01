@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Icon from '../components/Icon.astro';
 import { business } from '../config';
-import { products } from '../lib/products';
+import { trayImage } from '../lib/products';
 
 const eventTypes = ['יום הולדת', 'אירוע משפחתי', 'אירוע חברה / ישיבת צוות', 'חג', 'מפגש חברים', 'אחר'];
 const steps = [
@@ -12,7 +12,7 @@ const steps = [
   { title: 'שולחים בוואטסאפ', text: 'ההודעה נפתחת מוכנה בוואטסאפ, ונשאר רק ללחוץ שליחה.' },
   { title: 'מקבלים הצעה', text: 'חוזרים אליכם עם הצעה ומתאמים את כל הפרטים.' },
 ];
-const side = products.slice(-2);
+const tray = trayImage;
 ---
 <Base
   title="אירועים ומגשי אירוח"
@@ -91,12 +91,15 @@ const side = products.slice(-2);
         ))}
       </p>
 
-      {side.length === 2 && (
-        <div class="mt-10 grid grid-cols-2 gap-4">
-          {side.map((p, i) => (
-            <Image src={p.image} alt={p.alt} widths={[240, 360, 520]} sizes="(min-width: 1024px) 18vw, 45vw" class:list={['w-full rounded-2xl object-cover', i ? 'aspect-[3/4] mt-8' : 'aspect-[3/4]']} loading="lazy" />
-          ))}
-        </div>
+      {tray && (
+        <Image
+          src={tray.image}
+          alt={tray.alt}
+          widths={[400, 640, 900]}
+          sizes="(min-width: 1024px) 36vw, 100vw"
+          class="mt-10 aspect-[4/3] w-full rounded-[1.75rem] object-cover"
+          loading="lazy"
+        />
       )}
     </aside>
   </div>

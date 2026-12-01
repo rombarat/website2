@@ -16,7 +16,7 @@ const grid = cols === 4 ? 'sm:grid-cols-3 lg:grid-cols-4' : 'sm:grid-cols-3';
   <ul class={`shelf-grid grid grid-cols-2 items-end gap-y-10 ${grid}`} role="list">
     {items.map((p, i) => (
       <li class="flex h-full flex-col justify-end">
-        <figure class="relative flex flex-1 flex-col justify-end">
+        <figure class="flex flex-1 flex-col justify-end"><div class="relative">
           <Image
             src={p.image}
             alt={p.alt}
@@ -28,7 +28,7 @@ const grid = cols === 4 ? 'sm:grid-cols-3 lg:grid-cols-4' : 'sm:grid-cols-3';
           {showTags && p.tags.length > 0 && (
             <figcaption class="absolute top-2 start-2 end-2"><TagList tags={p.tags} /></figcaption>
           )}
-        </figure>
+        </div></figure>
         <div class="shelf shelf-light shelf-seg" aria-hidden="true"></div>
       </li>
     ))}

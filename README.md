@@ -14,6 +14,10 @@ npm run build          # בנייה ל-dist/
 
 ## לפני העלייה לאוויר
 
+> **מצב נוכחי:** האתר מציג איורי מאפים זמניים (`src/assets/placeholder/`), כי התמונות האמיתיות עדיין לא נכנסו.
+> ברגע שיש לפחות תמונה אמיתית אחת ב-`src/assets/products/`, כל האיורים מתחלפים בתמונות האמיתיות אוטומטית.
+> האיורים נוצרים מחדש עם `node scripts/draw-placeholders.cjs` (דורש Playwright).
+
 1. **תמונות:** להריץ `npm run fetch-images` ולבצע commit לתמונות שב-`src/assets/products`.
    הסקריפט רץ גם אוטומטית לפני כל build (גם ב-Vercel), אבל עדיף שהתמונות יישמרו בריפו.
 2. **תיאור התמונות:** ב-`src/lib/products.ts` למלא לכל תמונה `alt` (מה רואים בה), `category` ו-`tags`,

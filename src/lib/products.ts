@@ -60,14 +60,55 @@ const available: Product[] = manifest
   .map((p) => ({ ...p, image: files[`../assets/products/${p.file}`]?.default }))
   .filter((p): p is Product => Boolean(p.image));
 
+/*
+ * איורים זמניים: מוצגים רק כל עוד אין אף תמונה אמיתית ב-src/assets/products.
+ * ברגע שהתמונות האמיתיות מגיעות (npm run fetch-images או העלאה לתיקייה), הן מחליפות את כל האיורים אוטומטית.
+ * TODO: אחרי שהתמונות האמיתיות באתר, אפשר למחוק את התיקייה src/assets/placeholder ואת הבלוק הזה.
+ */
+const placeholderFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/placeholder/*.jpg', { eager: true });
+const ph = (name: string, alt: string, category: string, tags: Tag[] = [], hero = false) => ({ name, alt, category, tags, hero });
+const placeholders = [
+  ph('cookie-chocolate-chip', 'איור של עוגיית שוקולד צ׳יפס גדולה', 'עוגיות', ['עוגיות חמות'], true),
+  ph('cake-slice-chocolate', 'איור של פרוסת עוגת שוקולד בשכבות עם פטל', 'עוגות', [], true),
+  ph('cupcake', 'איור של קאפקייק עם קצפת ודובדבן', 'קינוחים אישיים', [], true),
+  ph('donut-pink', 'איור של דונאט בציפוי ורוד וסוכריות צבעוניות', 'קינוחים אישיים', [], true),
+  ph('fruit-tart', 'איור של טארט פירות עם תותים וקיווי', 'עוגות', [], true),
+  ph('macarons', 'איור של מגדל מקרונים בשלושה צבעים', 'קינוחים אישיים', [], true),
+  ph('cookie-stack', 'איור של ערימת עוגיות שוקולד צ׳יפס', 'עוגיות', ['עוגיות חמות']),
+  ph('cake-whole-pink', 'איור של עוגה ורודה שלמה עם נזילת שוקולד', 'עוגות'),
+  ph('cheesecake-slice', 'איור של פרוסת עוגת גבינה עם רוטב פירות יער', 'עוגות'),
+  ph('brownies', 'איור של קוביות בראוניז', 'קינוחים אישיים'),
+  ph('hosting-tray', 'איור של מגש אירוח עם מבחר עוגיות וקינוחים קטנים', 'מגשי אירוח'),
+];
+const placeholderProducts: Product[] = placeholders
+  .map((p) => ({ ...p, file: `${p.name}.jpg`, image: placeholderFiles[`../assets/placeholder/${p.name}.jpg`]?.default }))
+  .filter((p): p is Product & { name: string } => Boolean(p.image));
+
+const realProducts = available.filter((p) => p.role !== 'logo-candidate');
+/** האם האתר מציג כרגע איורים זמניים במקום תמונות אמיתיות */
+export const usingPlaceholders = realProducts.length === 0;
+
 export const logo = available.find((p) => p.role === 'logo-candidate');
-export const products = available.filter((p) => p.role !== 'logo-candidate');
+export const products: Product[] = usingPlaceholders ? placeholderProducts : realProducts;
+/** תמונה למגשי אירוח (בעמוד הבית ובעמוד האירועים) */
+export const trayImage = products.find((p) => p.category === 'מגשי אירוח') ?? products.at(-1);
 export const heroProducts = (() => {
   const marked = products.filter((p) => p.hero);
   return (marked.length >= 3 ? marked : products).slice(0, 6);
 })();
 
 export const categories = [...new Set(products.map((p) => p.category))];
+
+/** כתובת קריאה לכל קטגוריה, לסינון בעמוד המוצרים (/products#cookies) */
+const SLUGS: Record<string, string> = {
+  'עוגיות': 'cookies',
+  'עוגות': 'cakes',
+  'קינוחים אישיים': 'desserts',
+  'מגשי אירוח': 'trays',
+  'מהוויטרינה': 'vitrine',
+};
+export const categorySlug = (name: string) =>
+  SLUGS[name] ?? 'cat-' + encodeURIComponent(name).replace(/%/g, '').toLowerCase();
 
 export const byCategory = categories.map((name) => ({
   name,

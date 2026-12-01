@@ -7,10 +7,11 @@ import HoursTable from '../components/HoursTable.astro';
 import MapEmbed from '../components/MapEmbed.astro';
 import Icon from '../components/Icon.astro';
 import { business, order, MAPS_URL } from '../config';
-import { byCategory, products } from '../lib/products';
+import { byCategory, products, trayImage, categorySlug } from '../lib/products';
 
 const [google, wolt] = business.ratings;
-const eventImage = products.at(-1);
+const eventImage = trayImage;
+const showcase = byCategory.map((c) => ({ name: c.name, count: c.items.length, item: c.items[0] }));
 const features = [
   { icon: 'cookie', title: 'עוגיות חמות', text: 'בדיוק מה שמתחשק בערב, ואנחנו פתוחים עד חצות.' },
   { icon: 'leaf', title: 'אפשרויות טבעוניות', text: 'יש אצלנו גם מתוקים טבעוניים. שאלו מה יש היום.' },
@@ -33,12 +34,32 @@ const features = [
       </p>
     </div>
 
-    {byCategory.map((cat) => (
-      <div class="mt-12">
-        {byCategory.length > 1 && <h3 class="mb-6 text-step-2">{cat.name}</h3>}
-        <ProductShelf items={cat.items.slice(0, 4)} />
-      </div>
-    ))}
+    {showcase.length > 1 ? (
+      <ul class="shelf-row mt-12 grid grid-cols-2 items-end gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4" role="list">
+        {showcase.map((c, i) => (
+          <li class="flex h-full flex-col justify-end">
+            <a href={`/products#${categorySlug(c.name)}`} class="group block">
+              <Image
+                src={c.item.image}
+                alt={c.item.alt}
+                widths={[280, 420, 560, 760]}
+                sizes="(min-width: 1024px) 22vw, 46vw"
+                class:list={['w-full rounded-2xl object-cover shadow-[0_16px_26px_-16px_rgb(59_34_25/0.55)] transition-transform duration-200 group-hover:-translate-y-1', i % 2 ? 'aspect-[4/5]' : 'aspect-square']}
+                loading="lazy"
+              />
+              <span class="shelf shelf-light mt-0 block" aria-hidden="true"></span>
+              <span class="mt-4 block font-display text-xl font-semibold group-hover:text-raspberry-dark">{c.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      byCategory.map((cat) => (
+        <div class="mt-12">
+          <ProductShelf items={cat.items.slice(0, 4)} />
+        </div>
+      ))
+    )}
 
     <ul class="mt-16 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" role="list">
       {features.map((f) => (

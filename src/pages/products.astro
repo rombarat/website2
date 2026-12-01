@@ -4,10 +4,9 @@ import PageIntro from '../components/PageIntro.astro';
 import ProductShelf from '../components/ProductShelf.astro';
 import Icon from '../components/Icon.astro';
 import { business, order, MENU_URL } from '../config';
-import { byCategory, products } from '../lib/products';
+import { byCategory, products, categorySlug as slug } from '../lib/products';
 
 // TODO: שמות מוצרים ומחירים יתווספו רק אחרי שיואב ישלח אותם (או דרך MENU_URL).
-const slug = (s: string) => 'cat-' + encodeURIComponent(s).replace(/%/g, '').toLowerCase();
 const legend = [
   { icon: 'leaf', label: 'טבעוני' },
   { icon: 'sprout', label: 'צמחוני' },
@@ -54,7 +53,7 @@ const legend = [
   <div class="wrap pb-20 md:pb-28">
     {byCategory.length ? (
       byCategory.map((cat) => (
-        <section class="cat-section pt-12" data-cat={slug(cat.name)} aria-labelledby={`${slug(cat.name)}-title`}>
+        <section id={slug(cat.name)} class="cat-section scroll-mt-28 pt-12" data-cat={slug(cat.name)} aria-labelledby={`${slug(cat.name)}-title`}>
           <h2 id={`${slug(cat.name)}-title`} class:list={['mb-8 text-step-3', byCategory.length === 1 && 'sr-only']}>{cat.name}</h2>
           <ProductShelf items={cat.items} cols={3} />
         </section>
@@ -90,12 +89,21 @@ const legend = [
   const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
   const sections = document.querySelectorAll<HTMLElement>('.cat-section');
   const status = document.getElementById('filter-status');
+  const apply = (f: string, announce = true) => {
+    const btn = [...buttons].find((b) => b.dataset.filter === f);
+    if (!btn) return;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    sections.forEach((s) => (s.hidden = f !== 'all' && s.dataset.cat !== f));
+    if (status && announce) status.textContent = f === 'all' ? 'מוצגות כל הקטגוריות' : `מוצגת הקטגוריה ${btn.textContent}`;
+  };
   buttons.forEach((btn) =>
     btn.addEventListener('click', () => {
-      const f = btn.dataset.filter;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      sections.forEach((s) => (s.hidden = f !== 'all' && s.dataset.cat !== f));
-      if (status) status.textContent = f === 'all' ? 'מוצגות כל הקטגוריות' : `מוצגת הקטגוריה ${btn.textContent}`;
+      const f = btn.dataset.filter ?? 'all';
+      apply(f);
+      history.replaceState(null, '', f === 'all' ? location.pathname : `#${f}`);
     }),
   );
+  // קישור ישיר לקטגוריה, למשל /products#cookies מעמוד הבית
+  const fromHash = decodeURIComponent(location.hash.slice(1));
+  if (fromHash) apply(fromHash, false);
 </script>
