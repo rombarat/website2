@@ -55,7 +55,7 @@ const features = [
     </ul>
 
     <p class="mt-12">
-      <a href="/products" class="btn btn-outline">לכל המוצרים</a>
+      <a href="/products" class="btn btn-outline">לעמוד המוצרים</a>
     </p>
   </section>
 
@@ -67,6 +67,7 @@ const features = [
         <p class="mt-4 max-w-md text-lg text-milk">
           הציונים שלקוחות נותנים לנו בגוגל מפות ובוולט. תודה לכל מי שעצר לכתוב.
         </p>
+        <p class="mt-6"><a href="/chef" class="link">מי עומד מאחורי הוויטרינה?</a></p>
       </div>
       <ul class="grid gap-6 sm:grid-cols-2" role="list">
         <li class="rounded-[1.75rem] bg-cream p-7">
@@ -105,7 +106,9 @@ const features = [
         <p class="mt-3 text-lg text-milk">
           ספרו לנו מתי, לכמה אורחים ואיזה אירוע, ונחזור אליכם עם הצעה.
         </p>
-        <a href="/events" class="btn btn-primary mt-8">לבקשת הצעה למגש</a>
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href="/events" class="btn btn-primary">לעמוד האירועים ומגשי האירוח</a>
+        </div>
       </div>
     </div>
   </section>
@@ -123,6 +126,7 @@ const features = [
         <p class="mt-6 flex items-center gap-2 font-semibold">
           <Icon name="badge" class="text-raspberry-dark" /> {business.kosher}
         </p>
+        <a href="/contact" class="btn btn-outline mt-8">לכל פרטי ההגעה</a>
       </div>
       <MapEmbed class="h-80 lg:h-[26rem]" />
     </div>

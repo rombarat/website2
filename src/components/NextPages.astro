@@ -1,0 +1,26 @@
+---
+import { nextFor, pageByHref } from '../lib/pages';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const next = (nextFor[path] ?? []).map(pageByHref).filter((p) => p !== undefined);
+---
+{next.length > 0 && (
+  <nav aria-labelledby="next-title" class="border-t border-line bg-crumb">
+    <div class="wrap py-14 md:py-16">
+      <h2 id="next-title" class="text-step-2">להמשך באתר</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2" role="list">
+        {next.map((p) => (
+          <li>
+            <a
+              href={p.href}
+              class="group flex h-full flex-col rounded-[1.5rem] border-2 border-transparent bg-cream p-6 transition-colors duration-150 hover:border-cocoa md:p-7"
+            >
+              <span class="font-display text-2xl font-semibold group-hover:text-raspberry-dark">{p.label}</span>
+              <span class="mt-2 text-milk">{p.blurb}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+)}

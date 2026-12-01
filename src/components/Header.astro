@@ -1,13 +1,9 @@
 ---
 import Icon from './Icon.astro';
 import { business, order } from '../config';
+import { pages } from '../lib/pages';
 
-const nav = [
-  { href: '/products', label: 'המוצרים שלנו' },
-  { href: '/events', label: 'אירועים ומגשי אירוח' },
-  { href: '/chef', label: 'הקונדיטור' },
-  { href: '/contact', label: 'צור קשר והגעה' },
-];
+const nav = pages.filter((p) => p.inNav);
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 // TODO: אם התמונה הראשונה מ-easy.co.il היא אכן הלוגו, להחליף את שם העסק כאן בלוגו (לפי products.ts → logo).
 ---
