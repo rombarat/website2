@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProductShelf from '../../components/ProductShelf.astro';
+import { order, waLink } from '../../config';
+import { byCategory, categorySlug, categoryLead, type Product } from '../../lib/products';
+
+export function getStaticPaths() {
+  return byCategory.map((c) => ({ params: { slug: categorySlug(c.name) }, props: { name: c.name, items: c.items } }));
+}
+interface Props {
+  name: string;
+  items: Product[];
+}
+const { name, items } = Astro.props;
+const others = byCategory.filter((c) => c.name !== name);
+const isTrays = name === 'מגשי אירוח';
+---
+<Base
+  title={`${name} | המוצרים שלנו`}
+  description={`${name} מהוויטרינה של מאנצ׳יט, הקונדיטוריה של יואב רמות באבן גבירול 113 בתל אביב. כשרות צהר.`}
+>
+  <PageIntro title={name} lead={categoryLead(name)} parents={[{ href: '/products', label: 'המוצרים שלנו' }]} crumb={name}>
+    <div class="mt-8 flex flex-wrap gap-3">
+      {isTrays ? (
+        <a href="/events" class="btn btn-primary">לבקשת הצעה למגש</a>
+      ) : (
+        <a href={order.href} target="_blank" rel="noopener" class="btn btn-primary">
+          {order.label}<span class="sr-only">(נפתח בחלון חדש)</span>
+        </a>
+      )}
+      <a href={waLink(`היי מאנצ׳יט, מה יש היום ב${name}?`)} target="_blank" rel="noopener" class="btn btn-outline">
+        מה יש היום?<span class="sr-only">(שאלה בוואטסאפ, נפתח בחלון חדש)</span>
+      </a>
+    </div>
+  </PageIntro>
+
+  <div class="wrap pb-16 md:pb-20">
+    <ProductShelf items={items} cols={3} />
+  </div>
+
+  {others.length > 0 && (
+    <nav aria-labelledby="other-cats" class="wrap pb-16 md:pb-20">
+      <h2 id="other-cats" class="font-display text-xl font-semibold">קטגוריות נוספות</h2>
+      <ul class="mt-4 flex flex-wrap gap-2" role="list">
+        {others.map((c) => (
+          <li>
+            <a href={`/products/${categorySlug(c.name)}`} class="inline-flex min-h-11 items-center rounded-full border-2 border-line px-5 font-bold transition-colors duration-150 hover:border-cocoa">
+              {c.name}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/products" class="inline-flex min-h-11 items-center rounded-full border-2 border-line px-5 font-bold transition-colors duration-150 hover:border-cocoa">כל הקטגוריות</a>
+        </li>
+      </ul>
+    </nav>
+  )}
+</Base>

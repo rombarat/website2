@@ -1,20 +1,29 @@
 ---
 import { pageByHref } from '../lib/pages';
 
+interface Crumb {
+  href: string;
+  label: string;
+}
 interface Props {
   title: string;
   lead?: string;
+  /** רמות ביניים בפירורי הלחם, בין "בית" לעמוד הנוכחי */
+  parents?: Crumb[];
+  /** שם העמוד בפירורי הלחם, אם שונה מהכותרת */
+  crumb?: string;
 }
-const { title, lead } = Astro.props;
+const { title, lead, parents = [], crumb: crumbProp } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const crumb = pageByHref(path)?.label ?? title;
+const crumb = crumbProp ?? pageByHref(path)?.label ?? title;
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'בית', item: new URL('/', Astro.site).href },
-    { '@type': 'ListItem', position: 2, name: crumb, item: new URL(Astro.url.pathname, Astro.site).href },
+    ...parents.map((p, i) => ({ '@type': 'ListItem', position: i + 2, name: p.label, item: new URL(p.href, Astro.site).href })),
+    { '@type': 'ListItem', position: parents.length + 2, name: crumb, item: new URL(Astro.url.pathname, Astro.site).href },
   ],
 };
 ---
@@ -22,7 +31,13 @@ const breadcrumbSchema = {
   <nav aria-label="פירורי לחם" class="text-sm">
     <ol class="flex flex-wrap items-center gap-2 text-milk">
       <li><a href="/" class="font-semibold underline-offset-4 hover:text-cocoa hover:underline">בית</a></li>
-      <li aria-hidden="true" class="text-line">/</li>
+      {parents.map((p) => (
+        <>
+          <li aria-hidden="true" class="text-[#b39a8c]">/</li>
+          <li><a href={p.href} class="font-semibold underline-offset-4 hover:text-cocoa hover:underline">{p.label}</a></li>
+        </>
+      ))}
+      <li aria-hidden="true" class="text-[#b39a8c]">/</li>
       <li><span aria-current="page" class="font-semibold text-cocoa">{crumb}</span></li>
     </ol>
   </nav>

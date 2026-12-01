@@ -1,10 +1,10 @@
 ---
 import Icon from './Icon.astro';
 import { business, order } from '../config';
-import { pages } from '../lib/pages';
+import { pages, sectionOf } from '../lib/pages';
 
 const nav = pages.filter((p) => p.inNav);
-const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = sectionOf(Astro.url.pathname.replace(/\/$/, '') || '/');
 // TODO: אם התמונה הראשונה מ-easy.co.il היא אכן הלוגו, להחליף את שם העסק כאן בלוגו (לפי products.ts → logo).
 ---
 <header class="on-dark sticky top-0 z-50 bg-cocoa text-cream">
@@ -14,7 +14,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
       <span class="hidden text-sm text-biscuit sm:inline">קונדיטוריה</span>
     </a>
 
-    <nav aria-label="ניווט ראשי" class="ms-auto hidden lg:block">
+    <nav aria-label="ניווט ראשי" class="ms-auto hidden xl:block">
       <ul class="flex items-center gap-1">
         {nav.map((item) => (
           <li>
@@ -28,14 +28,14 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
       </ul>
     </nav>
 
-    <a href={order.href} target="_blank" rel="noopener" class="btn btn-primary ms-auto hidden min-h-11 px-5 sm:inline-flex lg:ms-2">
+    <a href={order.href} target="_blank" rel="noopener" class="btn btn-primary ms-auto hidden min-h-11 px-5 sm:inline-flex xl:ms-2">
       {order.label}
       <span class="sr-only">(נפתח בחלון חדש)</span>
     </a>
 
     <button
       type="button"
-      class="menu-toggle ms-auto inline-flex size-12 items-center justify-center rounded-full transition-colors hover:bg-cream/10 sm:ms-0 lg:hidden"
+      class="menu-toggle ms-auto inline-flex size-12 items-center justify-center rounded-full transition-colors hover:bg-cream/10 sm:ms-0 xl:hidden"
       aria-expanded="false"
       aria-controls="mobile-nav"
       aria-label="פתיחת תפריט"
@@ -45,7 +45,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     </button>
   </div>
 
-  <nav id="mobile-nav" aria-label="ניווט ראשי" class="hidden border-t border-cream/15 lg:hidden">
+  <nav id="mobile-nav" aria-label="ניווט ראשי" class="hidden border-t border-cream/15 xl:hidden">
     <ul class="wrap flex flex-col py-3">
       {nav.map((item) => (
         <li>

@@ -107,6 +107,14 @@ const SLUGS: Record<string, string> = {
   'מגשי אירוח': 'trays',
   'מהוויטרינה': 'vitrine',
 };
+/** משפט פתיחה לעמוד של כל קטגוריה. רק עובדות שידועות על העסק. */
+const LEADS: Record<string, string> = {
+  'עוגיות': 'עוגיות חמות, בדיוק מה שמתחשק בערב. ואנחנו פתוחים עד חצות.',
+  'מגשי אירוח': 'מגשים מתוקים לימי הולדת, לעבודה ולמפגשים. מזמינים דרך עמוד האירועים.',
+};
+export const categoryLead = (name: string) =>
+  LEADS[name] ?? `${name} מהוויטרינה של מאנצ׳יט. רוצים לדעת מה יש היום? שאלו אותנו בוואטסאפ.`;
+
 export const categorySlug = (name: string) =>
   SLUGS[name] ?? 'cat-' + encodeURIComponent(name).replace(/%/g, '').toLowerCase();
 

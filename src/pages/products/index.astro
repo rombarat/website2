@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Icon from '../../components/Icon.astro';
+import { business, order, MENU_URL } from '../../config';
+import { byCategory, categorySlug, categoryLead } from '../../lib/products';
+
+// TODO: שמות מוצרים ומחירים יתווספו רק אחרי שיואב ישלח אותם (או דרך MENU_URL).
+const features = [
+  { icon: 'cookie', title: 'עוגיות חמות', text: 'בדיוק מה שמתחשק בערב, ואנחנו פתוחים עד חצות.' },
+  { icon: 'leaf', title: 'אפשרויות טבעוניות', text: 'יש אצלנו גם מתוקים טבעוניים. שאלו מה יש היום.' },
+  { icon: 'sprout', title: 'מנות צמחוניות', text: 'לא רק מתוקים: יש גם מנות צמחוניות.' },
+  { icon: 'truck', title: 'משלוחים והזמנה אונליין', text: 'אפשר להזמין הביתה או לאסוף מהחנות.' },
+] as const;
+---
+<Base
+  title="המוצרים שלנו"
+  description="עוגיות חמות, עוגות, קינוחים אישיים ומגשי אירוח מהוויטרינה של מאנצ׳יט באבן גבירול 113, תל אביב. יש אפשרויות טבעוניות, בכשרות צהר."
+>
+  <PageIntro
+    title="המוצרים שלנו"
+    lead="מה שתמצאו בוויטרינה של מאנצ׳יט. בחרו קטגוריה כדי לראות מה יש בה. יש אצלנו אפשרויות טבעוניות ומנות צמחוניות, והכול בכשרות צהר."
+  >
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href={order.href} target="_blank" rel="noopener" class="btn btn-primary">
+        {order.label}<span class="sr-only">(נפתח בחלון חדש)</span>
+      </a>
+      {MENU_URL && (
+        <a href={MENU_URL} target="_blank" rel="noopener" class="btn btn-outline">
+          <Icon name="list" size={20} /> למחירון<span class="sr-only">(נפתח בחלון חדש)</span>
+        </a>
+      )}
+    </div>
+  </PageIntro>
+
+  <section class="wrap pb-16 md:pb-20" aria-labelledby="cats-title">
+    <h2 id="cats-title" class="sr-only">קטגוריות</h2>
+    {byCategory.length ? (
+      <ul class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4" role="list">
+        {byCategory.map((c) => (
+          <li>
+            <a href={`/products/${categorySlug(c.name)}`} class="group block">
+              <Image
+                src={c.items[0].image}
+                alt=""
+                widths={[320, 480, 640, 800]}
+                sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
+                class="aspect-[4/5] w-full rounded-[1.75rem] object-cover shadow-[0_16px_26px_-16px_rgb(59_34_25/0.55)] transition-transform duration-200 group-hover:-translate-y-1"
+                loading="eager"
+              />
+              <span class="shelf shelf-light block" aria-hidden="true"></span>
+              <span class="mt-4 block font-display text-2xl font-semibold group-hover:text-raspberry-dark">{c.name}</span>
+              <span class="mt-1 block text-milk">{categoryLead(c.name)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="max-w-xl rounded-3xl bg-crumb p-8 text-lg">
+        רוצים לדעת מה יש היום בוויטרינה? התקשרו ל-<a class="link" href={`tel:${business.phones[0].tel}`} dir="ltr">{business.phones[0].display}</a> או כתבו לנו בוואטסאפ.
+      </p>
+    )}
+  </section>
+
+  <section class="border-t border-line py-16 md:py-20" aria-labelledby="features-title">
+    <div class="wrap">
+      <h2 id="features-title" class="text-step-3">מה חשוב לדעת</h2>
+      <ul class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4" role="list">
+        {features.map((f) => (
+          <li class="flex gap-4">
+            <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-crumb text-raspberry-dark">
+              <Icon name={f.icon} size={24} />
+            </span>
+            <div>
+              <h3 class="font-display text-xl font-semibold">{f.title}</h3>
+              <p class="mt-1 text-milk">{f.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-10"><a href="/faq" class="link">לשאלות נפוצות</a></p>
+    </div>
+  </section>
+</Base>

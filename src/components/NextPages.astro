@@ -1,8 +1,8 @@
 ---
-import { nextFor, pageByHref } from '../lib/pages';
+import { nextFor, pageByHref, sectionOf } from '../lib/pages';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const next = (nextFor[path] ?? []).map(pageByHref).filter((p) => p !== undefined);
+const next = (nextFor[path] ?? (path !== sectionOf(path) ? ['/events', '/contact'] : [])).map(pageByHref).filter((p) => p !== undefined);
 ---
 {next.length > 0 && (
   <nav aria-labelledby="next-title" class="border-t border-line bg-crumb">

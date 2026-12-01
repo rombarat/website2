@@ -49,7 +49,8 @@ src/
   lib/openStatus.ts      "פתוח עכשיו" / "נפתח ב-10:00" / "שבת שלום" לפי שעון ישראל
   lib/pages.ts           מפת האתר: התפריט, הפוטר, פירורי הלחם וקישורי "להמשך באתר" נבנים ממנה
   components/            Header, Footer, HeroVitrine, ProductShelf, HoursTable, MapEmbed…
-  pages/                 בית, מוצרים, אירועים, הקונדיטור, צור קשר, הצהרת נגישות, 404
+  pages/                 בית, מוצרים (+ עמוד לכל קטגוריה ב-products/[slug]), אירועים, הקונדיטור,
+                         שאלות נפוצות, צור קשר, הצהרת נגישות, 404
 scripts/fetch-images.mjs הורדת התמונות מ-easy.co.il
 public/                  favicon, אייקונים, og.png (תמונת שיתוף כשאין תמונת מוצר)
 ```

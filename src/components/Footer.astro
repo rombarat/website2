@@ -21,7 +21,7 @@ const friday = hours[5];
 
     <nav aria-labelledby="footer-pages">
       <h2 id="footer-pages" class="font-display text-lg font-semibold text-biscuit">עמודים</h2>
-      <ul class="mt-3 space-y-2 text-cream/90">
+      <ul class="mt-3 grid grid-cols-2 gap-x-6 gap-y-2 text-cream/90 sm:grid-cols-1">
         {pages.map((p) => (
           <li><a href={p.href} class="underline-offset-4 hover:text-biscuit hover:underline">{p.label}</a></li>
         ))}

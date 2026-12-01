@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { business, hours, order, waLink, MAPS_URL } from '../config';
+
+const weekday = hours[0];
+const friday = hours[5];
+
+/*
+ * רק עובדות שידועות על העסק. TODO: לשאול את יואב כמה זמן מראש צריך להזמין מגש אירוח,
+ * והאם יש משלוח למגשים, ולעדכן את התשובה המתאימה.
+ */
+const faqs: { q: string; a: string; html: string }[] = [
+  {
+    q: 'איפה אתם נמצאים?',
+    a: `${business.address.street}, ${business.address.city}. ${business.parking}.`,
+    html: `<a class="link" href="${MAPS_URL}" target="_blank" rel="noopener">${business.address.street}, ${business.address.city}</a>. ${business.parking}.`,
+  },
+  {
+    q: 'מה שעות הפתיחה?',
+    a: `ראשון עד חמישי ${weekday.open}–${weekday.close}, שישי ${friday.open}–${friday.close}. בשבת סגור.`,
+    html: `ראשון עד חמישי <span dir="ltr">${weekday.open}–${weekday.close}</span>, שישי <span dir="ltr">${friday.open}–${friday.close}</span>. בשבת סגור.`,
+  },
+  { q: 'יש כשרות?', a: `כן, ${business.kosher}.`, html: `כן, ${business.kosher}.` },
+  {
+    q: 'יש אפשרויות טבעוניות?',
+    a: 'כן. יש אצלנו אפשרויות טבעוניות, וגם מנות צמחוניות. מה שיש בוויטרינה משתנה, אז הכי טוב לשאול מה יש היום.',
+    html: `כן. יש אצלנו אפשרויות טבעוניות, וגם מנות צמחוניות. מה שיש בוויטרינה משתנה, אז הכי טוב <a class="link" href="${waLink('היי מאנצ׳יט, מה יש היום טבעוני?')}" target="_blank" rel="noopener">לשאול בוואטסאפ מה יש היום</a>.`,
+  },
+  { q: 'יש עוגיות חמות?', a: 'כן, יש אצלנו עוגיות חמות.', html: 'כן, יש אצלנו עוגיות חמות. <a class="link" href="/products/cookies">לעמוד העוגיות</a>.' },
+  {
+    q: 'אפשר להזמין משלוח?',
+    a: 'כן, יש משלוחים והזמנה אונליין.',
+    html: `כן, יש משלוחים והזמנה אונליין. <a class="link" href="${order.href}" target="_blank" rel="noopener">${order.label}</a>.`,
+  },
+  {
+    q: 'איך מזמינים מגש אירוח?',
+    a: 'ממלאים טופס קצר בעמוד האירועים: תאריך, מספר אורחים וסוג האירוע. ההודעה נשלחת אלינו בוואטסאפ, ואנחנו חוזרים עם הצעה.',
+    html: 'ממלאים טופס קצר <a class="link" href="/events">בעמוד האירועים</a>: תאריך, מספר אורחים וסוג האירוע. ההודעה נשלחת אלינו בוואטסאפ, ואנחנו חוזרים עם הצעה.',
+  },
+  {
+    q: 'איך אפשר ליצור קשר?',
+    a: `בטלפון ${business.phones.map((p) => p.display).join(' או ')}, בוואטסאפ או במייל ${business.email}.`,
+    html: `בטלפון ${business.phones.map((p) => `<a class="link" href="tel:${p.tel}" dir="ltr">${p.display}</a>`).join(' או ')}, <a class="link" href="${waLink('היי מאנצ׳יט')}" target="_blank" rel="noopener">בוואטסאפ</a> או במייל <a class="link" href="mailto:${business.email}">${business.email}</a>.`,
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title="שאלות נפוצות"
+  description="שאלות ותשובות על מאנצ׳יט: שעות פתיחה, כשרות צהר, אפשרויות טבעוניות, משלוחים, חניה והזמנת מגשי אירוח."
+>
+  <PageIntro title="שאלות נפוצות" lead="התשובות הקצרות לשאלות שהכי הרבה שואלים אותנו. לא מצאתם? כתבו לנו." />
+
+  <div class="wrap pb-20 md:pb-28">
+    <ul class="max-w-3xl divide-y divide-line border-y border-line" role="list">
+      {faqs.map((f) => (
+        <li>
+          <details class="faq group">
+            <summary class="flex min-h-16 items-center justify-between gap-4 py-4 font-display text-xl font-semibold">
+              {f.q}
+              <span class="faq-icon flex size-9 shrink-0 items-center justify-center rounded-full bg-crumb text-raspberry-dark" aria-hidden="true">+</span>
+            </summary>
+            <p class="max-w-[38rem] pb-6 text-lg leading-[1.8]" set:html={f.html} />
+          </details>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Base>
+
+<style>
+  .faq summary {
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary:hover {
+    color: var(--color-raspberry-dark);
+  }
+  .faq-icon {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: transform 200ms ease;
+  }
+  .faq[open] .faq-icon {
+    transform: rotate(45deg);
+  }
+</style>
